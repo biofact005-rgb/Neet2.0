@@ -1253,6 +1253,31 @@
             padding-bottom: 10px;
         }
         .source-card-grid.single-col { grid-template-columns: 1fr; }
+        .subject-row-grid {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+            padding-bottom: 10px;
+        }
+        .subject-row-grid .source-hero-card {
+            padding: 14px 10px 12px; min-height: 136px; border-radius: 16px;
+        }
+        .subject-row-grid .source-icon-pill {
+            width: 38px; height: 38px; border-radius: 11px; font-size: 1.25rem;
+        }
+        .subject-row-grid .source-arrow-pill {
+            font-size: 0.56rem; padding: 3px 6px;
+        }
+        .subject-row-grid .source-hero-title {
+            font-size: 0.84rem; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .subject-row-grid .source-hero-tag {
+            font-size: 0.62rem; line-height: 1.25;
+        }
+        .subject-row-grid .source-hero-meta {
+            gap: 4px; margin-top: 8px;
+        }
+        .subject-row-grid .source-meta-chip {
+            font-size: 0.6rem; padding: 2px 6px;
+        }
         .source-hero-card {
             position: relative; overflow: hidden; border-radius: 18px;
             padding: 18px 14px 16px; cursor: pointer;
@@ -2389,6 +2414,21 @@
                 { icon: '📘', sub: 'Subject Question Bank', accent: '#8b5cf6', border: 'rgba(139, 92, 246, 0.42)', soft: 'rgba(139, 92, 246, 0.16)', glow: 'rgba(139, 92, 246, 0.30)' },
                 { icon: '⚡', sub: 'Practice Modules', accent: '#38bdf8', border: 'rgba(56, 189, 248, 0.42)', soft: 'rgba(56, 189, 248, 0.16)', glow: 'rgba(56, 189, 248, 0.30)' },
                 { icon: '🎯', sub: 'Target NEET Modules', accent: '#f97316', border: 'rgba(249, 115, 22, 0.42)', soft: 'rgba(249, 115, 22, 0.16)', glow: 'rgba(249, 115, 22, 0.30)' }
+            ];
+            return fallbacks[(idx || 0) % fallbacks.length];
+        }
+
+        function getMaterialCardMeta(name, idx) {
+            const n = String(name || '').toLowerCase();
+            if (n.includes('module')) return { icon: '📦', sub: 'Exercise 1, 2 & 3', accent: '#10b981', border: 'rgba(16, 185, 129, 0.44)', soft: 'rgba(16, 185, 129, 0.16)', glow: 'rgba(16, 185, 129, 0.32)' };
+            if (n.includes('race')) return { icon: '🏎️', sub: 'Daily Practice Race', accent: '#f97316', border: 'rgba(249, 115, 22, 0.44)', soft: 'rgba(249, 115, 22, 0.16)', glow: 'rgba(249, 115, 22, 0.32)' };
+            if (n.includes('dpp')) return { icon: '⚡', sub: 'Daily Practice Problems', accent: '#06b6d4', border: 'rgba(6, 182, 212, 0.44)', soft: 'rgba(6, 182, 212, 0.16)', glow: 'rgba(6, 182, 212, 0.32)' };
+            if (n.includes('pyq')) return { icon: '📜', sub: 'Previous Year Questions', accent: '#f59e0b', border: 'rgba(245, 158, 11, 0.44)', soft: 'rgba(245, 158, 11, 0.16)', glow: 'rgba(245, 158, 11, 0.32)' };
+            if (n.includes('ncert')) return { icon: '📖', sub: 'Line-by-Line NCERT', accent: '#3b82f6', border: 'rgba(59, 130, 246, 0.44)', soft: 'rgba(59, 130, 246, 0.16)', glow: 'rgba(59, 130, 246, 0.32)' };
+            if (n.includes('test') || n.includes('mock')) return { icon: '🎯', sub: 'Full & Part Tests', accent: '#a78bfa', border: 'rgba(167, 139, 250, 0.44)', soft: 'rgba(167, 139, 250, 0.16)', glow: 'rgba(167, 139, 250, 0.32)' };
+            const fallbacks = [
+                { icon: '📚', sub: 'Practice Material', accent: '#10b981', border: 'rgba(16, 185, 129, 0.42)', soft: 'rgba(16, 185, 129, 0.16)', glow: 'rgba(16, 185, 129, 0.30)' },
+                { icon: '🔥', sub: 'Rank Booster Pack', accent: '#ec4899', border: 'rgba(236, 72, 153, 0.42)', soft: 'rgba(236, 72, 153, 0.16)', glow: 'rgba(236, 72, 153, 0.30)' }
             ];
             return fallbacks[(idx || 0) % fallbacks.length];
         }
@@ -3875,24 +3915,33 @@
             if(document.getElementById('folder-subtitle')) {
                 document.getElementById('folder-subtitle').innerText = mode === 'admin'
                     ? 'Drag ☰ or tap ⬆️⬇️ to reorder • Tap 🏷️ for corner tags'
-                    : (path.length === 0 ? 'Choose a source or coaching module'
-                        : path.length === 1 && !isFile ? 'Choose a subject (Biology, Physics, Chemistry)'
-                        : isFile ? 'Select Exercise 1, 2 or 3 to start'
-                        : 'Choose a chapter / module');
+                    : (path.length === 0 ? 'Choose a source or coaching institute'
+                        : path.length === 1 && !isFile ? 'Choose a subject (Biology • Chemistry • Physics)'
+                        : path.length === 2 && !isFile ? 'Choose material (Module, Race, DPP, PYQ...)'
+                        : isFile ? 'Select one or more chapters to start'
+                        : 'Choose Exercise 1, 2 or 3');
             }
 
-            if(!isFile && (path.length === 0 || path.length === 1) && mode !== 'admin') {
+            if(!isFile && (path.length === 0 || path.length === 1 || path.length === 2) && mode !== 'admin') {
                 document.getElementById('config-btn').style.display = 'none';
-                const isSubjectLevel = (path.length === 1);
+                const lvl = path.length;
                 const grid = document.createElement('div');
-                grid.className = 'source-card-grid' + (keys.length === 1 ? ' single-col' : '');
+                if (lvl === 1) {
+                    grid.className = 'subject-row-grid';
+                } else {
+                    grid.className = 'source-card-grid' + (keys.length === 1 ? ' single-col' : '');
+                }
                 keys.forEach((k, idx) => {
                     const itemKey = path.concat([k]).join('/');
                     const stats = countNodeStats(ref[k]);
-                    const directMods = (ref[k] && typeof ref[k] === 'object') ? Object.keys(ref[k]).length : 0;
-                    const sc = isSubjectLevel ? getSubjectCardMeta(k, idx) : getSourceCardMeta(k, idx);
-                    const countChip = isSubjectLevel
-                        ? `📚 ${directMods} Mod${directMods === 1 ? '' : 's'}`
+                    const directCount = (ref[k] && typeof ref[k] === 'object') ? Object.keys(ref[k]).length : 0;
+                    const sc = lvl === 0 ? getSourceCardMeta(k, idx)
+                             : lvl === 1 ? getSubjectCardMeta(k, idx)
+                             : getMaterialCardMeta(k, idx);
+                    const countChip = lvl === 1
+                        ? `📦 ${directCount}`
+                        : lvl === 2
+                        ? `📂 ${directCount} Ex`
                         : `📚 ${stats.chapters} Sets`;
                     const card = document.createElement('div');
                     card.className = 'source-hero-card tactile-press has-ribbon flow-card';
@@ -3906,7 +3955,7 @@
                         ${getRibbonHtml(itemKey)}
                         <div class="source-hero-top">
                             <div class="source-icon-pill">${sc.icon}</div>
-                            <span class="source-arrow-pill">OPEN →</span>
+                            <span class="source-arrow-pill">${lvl === 1 ? '→' : 'OPEN →'}</span>
                         </div>
                         <div>
                             <div class="source-hero-title">${escapeHtmlSafe(k)}</div>
@@ -3914,7 +3963,7 @@
                         </div>
                         <div class="source-hero-meta">
                             <span class="source-meta-chip">${countChip}</span>
-                            <span class="source-meta-chip">📝 ${stats.questions} Qs</span>
+                            <span class="source-meta-chip">📝 ${stats.questions}</span>
                         </div>
                     `;
                     card.onclick = () => { path.push(k); renderFolder(); };
