@@ -1,0 +1,44 @@
+====================================================
+NEET PRO — SETUP & QUESTION BANK (.txt) FORMAT GUIDE
+====================================================
+
+1. RENDER ENVIRONMENT VARIABLES (New Web Service)
+----------------------------------------------------
+BOT_TOKEN       = <New BotFather Token for NEET Pro>
+BOT_USERNAME    = @YourNeetProBot
+WEB_APP_URL     = https://<your-neet-render-app>.onrender.com
+MONGO_URI       = <Same MongoDB Atlas URI as BSEB>
+MONGO_DB_NAME   = neet_pro_db   (keeps NEET data 100% separate!)
+IMAGE_CDN_BASE  = /static/images/   (or your GitHub/jsDelivr CDN URL)
+
+2. FOLDER STRUCTURE ON GITHUB / RENDER
+----------------------------------------------------
+bot.py
+requirements.txt
+templates/
+    quiz_en.html
+static/
+    images/
+        bio_ch1_q12.webp
+        chem_org_q05.png
+
+3. .TXT UPLOAD FORMAT (Send to Bot as Admin)
+----------------------------------------------------
+MEDIUM: en
+PATH: Biology / Botany / The Living World
+MODE: normal
+
+(A) Normal MCQ (6 columns — 7th column Explanation is OPTIONAL):
+Which organelle is known as the powerhouse of the cell? | Ribosome | Mitochondria | Golgi body | Lysosome | 2 | Mitochondria generate ATP through oxidative phosphorylation.
+
+(B) Assertion - Reason (use \n inside single line):
+Assertion (A): Mitochondria are semi-autonomous organelles.\nReason (R): They contain their own circular DNA and 70S ribosomes. | Both A and R are true and R is the correct explanation of A | Both A and R are true but R is not the correct explanation of A | A is true but R is false | A is false but R is true | 1
+
+(C) Statement I & II:
+Statement I: Mycoplasma can pass through less than 1 micron filter size.\nStatement II: Mycoplasma are bacteria with cell wall. | Both Statement I and Statement II are correct | Both Statement I and Statement II are incorrect | Statement I is correct but Statement II is incorrect | Statement I is incorrect but Statement II is correct | 3
+
+(D) Match the Following (auto-renders clean 2-column mobile table!):
+Match List I with List II:\n(A) Cristae - (I) Primary constriction in chromosome\n(B) Thylakoids - (II) Disc-shaped sacs in Golgi apparatus\n(C) Centromere - (III) Infoldings in mitochondria\n(D) Cisternae - (IV) Flattened membranous sacs in stroma of plastids | A-III, B-IV, C-I, D-II | A-II, B-III, C-IV, D-I | A-IV, B-III, C-II, D-I | A-I, B-IV, C-III, D-II | 1
+
+(E) Diagram MCQ (Option A — put image in static/images/):
+Identify the stage of mitosis shown in the given diagram: [IMG: bio_cell_q14.webp] | Prophase | Metaphase | Anaphase | Telophase | 2
