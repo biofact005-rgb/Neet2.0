@@ -64,6 +64,7 @@
         body.light-mode .neet-match-table td { border-color: rgba(15, 23, 42, 0.12); color: #0f172a; }
         body.light-mode .dock-label { color: #475569; }
         body.light-mode .dock-item.active-dock .dock-label { color: #059669; }
+        body.light-mode .neet-exp-box { background: rgba(8, 145, 178, 0.09); color: #0f172a; border-left-color: #0891b2; }
         * { 
             box-sizing: border-box; 
             user-select: none; 
@@ -1990,6 +1991,7 @@
         </div>
 
         <div id="opts" style="z-index:2; position:relative;"></div>
+        <div id="live-exp-box" class="neet-exp-box" style="display:none; z-index:2; position:relative; margin-top:10px;"></div>
 
         <div style="display:flex; gap:8px; margin-top:14px; z-index:2; position:relative;">
             <button id="mark-rev-btn" class="tactile-press" onclick="toggleMarkForReview()" style="display:none; padding:14px 12px; background:rgba(168, 85, 247, 0.16); border:1px solid rgba(168, 85, 247, 0.45); color:#e9d5ff; border-radius:13px; font-family:'Orbitron'; font-weight:bold; font-size:0.74rem;">🟣 REVIEW</button>
@@ -2268,6 +2270,18 @@
             el.innerHTML = htmlOut + imgHtml;
             applyUrduStyle(el);
             renderMathIn(el);
+        }
+
+
+        function showLiveExplanation(expText) {
+            const box = document.getElementById('live-exp-box');
+            if(!box) return;
+            const clean = String(expText || '').trim();
+            if(!clean) { box.style.display = 'none'; box.innerHTML = ''; return; }
+            box.innerHTML = `<b>💡 Solution:</b> ${escapeHtmlSafe(clean).replace(/\n/g, '<br>')}`;
+            box.style.display = 'block';
+            applyUrduStyle(box);
+            renderMathIn(box);
         }
 
         function setNeetMarking(isNeg) {
@@ -4110,11 +4124,13 @@
                     if(allOpts[cAns]) allOpts[cAns].classList.add('correct');
                 } else { if(allOpts[cAns]) allOpts[cAns].classList.add('correct'); }
                 
+                showLiveExplanation(!window.neetMockMode ? (q.exp || '') : '');
                 document.getElementById('skip-btn').style.display = 'none'; document.getElementById('next-btn').style.display = 'block';
                 document.getElementById('timer-box').innerText = '--';
                 document.getElementById('ice-timer-bar').style.width = '0%';
                 clearInterval(tInt);
             } else {
+                showLiveExplanation('');
                 document.getElementById('skip-btn').style.display = 'block'; document.getElementById('next-btn').style.display = 'none';
                 if (mode === 'unlimited') {
                     document.getElementById('timer-box').style.display = 'none';
@@ -4191,6 +4207,7 @@
                 document.getElementById('live-neg-pill').innerText = window.neetNegativeMarking ? `-${wrongCount}` : '0';
             }
             reviewData[curr] = { q: q.q, opts: q.opts, ans: q.ans, exp: q.exp || '', user_ans: i }; renderPalette();
+            showLiveExplanation(q.exp || '');
             document.getElementById('skip-btn').style.display = 'none'; document.getElementById('next-btn').style.display = 'block';
         }
         
