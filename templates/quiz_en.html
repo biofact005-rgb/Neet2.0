@@ -1245,6 +1245,73 @@
             font-size: 0.84rem; color: #cffafe; line-height: 1.5;
         }
         #ny-fairy-lights, #ny-stars, #snow-canvas, #ny2027-modal, .ny-bunting, .ny-banner { display: none !important; }
+
+        /* === NEET PRO ROOT SOURCE SHOWCASE CARDS (ALLEN, PW, AAKASH, ETC.) === */
+        .source-card-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px;
+            padding-bottom: 10px;
+        }
+        .source-card-grid.single-col { grid-template-columns: 1fr; }
+        .source-hero-card {
+            position: relative; overflow: hidden; border-radius: 18px;
+            padding: 18px 14px 16px; cursor: pointer;
+            background: linear-gradient(145deg, rgba(16, 28, 38, 0.96), rgba(9, 17, 24, 0.98));
+            border: 1px solid var(--src-border, rgba(52, 211, 153, 0.32));
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255,255,255,0.06);
+            display: flex; flex-direction: column; justify-content: space-between;
+            min-height: 148px; transition: transform 0.18s ease, box-shadow 0.2s ease;
+        }
+        .source-hero-card::before {
+            content: ''; position: absolute; top: -28px; right: -28px;
+            width: 96px; height: 96px; border-radius: 50%;
+            background: radial-gradient(circle, var(--src-glow, rgba(16,185,129,0.28)) 0%, transparent 72%);
+            pointer-events: none;
+        }
+        .source-hero-card::after {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+            background: var(--src-accent, #10b981);
+        }
+        .source-hero-top {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            position: relative; z-index: 2;
+        }
+        .source-icon-pill {
+            width: 44px; height: 44px; border-radius: 13px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.45rem;
+            background: var(--src-bg-soft, rgba(16, 185, 129, 0.16));
+            border: 1px solid var(--src-border, rgba(52, 211, 153, 0.35));
+            box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+        }
+        .source-arrow-pill {
+            font-size: 0.72rem; font-family: 'Orbitron', sans-serif; font-weight: 800;
+            color: var(--src-accent, #34d399); background: var(--src-bg-soft, rgba(16,185,129,0.14));
+            padding: 4px 9px; border-radius: 10px; letter-spacing: 0.5px;
+        }
+        .source-hero-title {
+            font-family: 'Orbitron', sans-serif; font-size: 1.02rem; font-weight: 900;
+            color: #ffffff; letter-spacing: 0.8px; margin-top: 14px; line-height: 1.25;
+            position: relative; z-index: 2; word-break: break-word;
+        }
+        .source-hero-tag {
+            font-size: 0.66rem; font-weight: 700; letter-spacing: 0.8px;
+            color: var(--src-accent, #34d399); margin-top: 3px; text-transform: uppercase;
+            position: relative; z-index: 2;
+        }
+        .source-hero-meta {
+            display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+            margin-top: 12px; font-size: 0.7rem; color: #94a3b8; font-weight: 600;
+            position: relative; z-index: 2;
+        }
+        .source-meta-chip {
+            background: rgba(255, 255, 255, 0.06); padding: 3px 8px; border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        body.light-mode .source-hero-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc) !important;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+        }
+        body.light-mode .source-hero-title { color: #0f172a !important; }
+        body.light-mode .source-meta-chip { background: rgba(15, 23, 42, 0.05); color: #334155; border-color: rgba(15, 23, 42, 0.08); }
     </style>
 </head>
 <body id="body">
@@ -2279,6 +2346,24 @@
             btnEl.classList.toggle('eliminated', !!window.eliminatedOpts[curr][idx]);
             triggerHaptic('light');
         }
+
+        function getSourceCardMeta(name, idx) {
+            const n = String(name || '').toLowerCase();
+            if(n.includes('allen')) return { icon: '🎯', sub: 'ALLEN ARCHIVE', accent: '#10b981', border: 'rgba(16,185,129,0.42)', soft: 'rgba(16,185,129,0.16)', glow: 'rgba(16,185,129,0.34)' };
+            if(n === 'pw' || n.includes('physics wallah') || n.includes('pw ') || n.includes(' pw')) return { icon: '⚡', sub: 'PHYSICS WALLAH', accent: '#a78bfa', border: 'rgba(167,139,250,0.42)', soft: 'rgba(139,92,246,0.16)', glow: 'rgba(139,92,246,0.34)' };
+            if(n.includes('aakash') || n.includes('akash')) return { icon: '🚀', sub: 'AAKASH SERIES', accent: '#38bdf8', border: 'rgba(56,189,248,0.42)', soft: 'rgba(56,189,248,0.16)', glow: 'rgba(56,189,248,0.34)' };
+            if(n.includes('ncert')) return { icon: '📖', sub: 'NCERT LINE-BY-LINE', accent: '#2dd4bf', border: 'rgba(45,212,191,0.42)', soft: 'rgba(20,184,166,0.16)', glow: 'rgba(20,184,166,0.34)' };
+            if(n.includes('pyq') || n.includes('previous')) return { icon: '🏆', sub: 'NEET PYQ VAULT', accent: '#fbbf24', border: 'rgba(251,191,36,0.42)', soft: 'rgba(245,158,11,0.16)', glow: 'rgba(245,158,11,0.34)' };
+            if(n.includes('mtg') || n.includes('errorless') || n.includes('mock') || n.includes('test')) return { icon: '📋', sub: 'TEST & PRACTICE', accent: '#fb7185', border: 'rgba(251,113,133,0.42)', soft: 'rgba(244,63,94,0.16)', glow: 'rgba(244,63,94,0.34)' };
+            const fallbacks = [
+                { icon: '🏛️', sub: 'QUESTION BANK', accent: '#34d399', border: 'rgba(52,211,153,0.40)', soft: 'rgba(16,185,129,0.15)', glow: 'rgba(16,185,129,0.30)' },
+                { icon: '🧬', sub: 'NEET MODULE', accent: '#22d3ee', border: 'rgba(34,211,238,0.40)', soft: 'rgba(34,211,238,0.15)', glow: 'rgba(34,211,238,0.30)' },
+                { icon: '📘', sub: 'STUDY SERIES', accent: '#c084fc', border: 'rgba(192,132,252,0.40)', soft: 'rgba(168,85,247,0.15)', glow: 'rgba(168,85,247,0.30)' },
+                { icon: '🔥', sub: 'RANK BOOSTER', accent: '#fb923c', border: 'rgba(251,146,60,0.40)', soft: 'rgba(249,115,22,0.15)', glow: 'rgba(249,115,22,0.30)' }
+            ];
+            return fallbacks[(idx || 0) % fallbacks.length];
+        }
+
         function getSubjectBadgeMeta(name) {
             const n = String(name || '').toLowerCase();
             if(n.includes('phy')) return { icon: '⚛️', cls: 'subj-badge-phy' };
@@ -3750,18 +3835,56 @@
             list.innerHTML='';
             if(document.getElementById('folder-title')) {
                 const adminPrefix = mode === 'admin' ? '⚙️ ADMIN • ' : '🧬 ';
-                document.getElementById('folder-title').innerText = adminPrefix + (path[path.length - 1] || "ARCHIVES").toUpperCase();
+                document.getElementById('folder-title').innerText = adminPrefix + (path[path.length - 1] || "QUESTION BANK").toUpperCase();
             }
             if(document.getElementById('folder-subtitle')) {
                 document.getElementById('folder-subtitle').innerText = mode === 'admin'
                     ? 'Drag ☰ or tap ⬆️⬇️ to reorder • Tap 🏷️ for corner tags'
-                    : 'Select one or more chapters';
+                    : (path.length === 0 ? 'Choose a source or coaching module' : 'Select one or more chapters');
             }
             if(!ref) return;
             
             let rawKeys = Object.keys(ref);
             let keys = getOrderedKeysForPath(path, rawKeys);
             let isFile = keys.length > 0 && ref[keys[0]] && Array.isArray(ref[keys[0]].data); 
+
+            if(!isFile && path.length === 0 && mode !== 'admin') {
+                document.getElementById('config-btn').style.display = 'none';
+                const grid = document.createElement('div');
+                grid.className = 'source-card-grid' + (keys.length === 1 ? ' single-col' : '');
+                keys.forEach((k, idx) => {
+                    const itemKey = path.concat([k]).join('/');
+                    const stats = countNodeStats(ref[k]);
+                    const sc = getSourceCardMeta(k, idx);
+                    const card = document.createElement('div');
+                    card.className = 'source-hero-card tactile-press has-ribbon flow-card';
+                    card.style.animationDelay = `${Math.min(idx * 45, 280)}ms`;
+                    card.style.setProperty('--src-accent', sc.accent);
+                    card.style.setProperty('--src-border', sc.border);
+                    card.style.setProperty('--src-bg-soft', sc.soft);
+                    card.style.setProperty('--src-glow', sc.glow);
+                    card.dataset.key = k;
+                    card.innerHTML = `
+                        ${getRibbonHtml(itemKey)}
+                        <div class="source-hero-top">
+                            <div class="source-icon-pill">${sc.icon}</div>
+                            <span class="source-arrow-pill">OPEN →</span>
+                        </div>
+                        <div>
+                            <div class="source-hero-title">${escapeHtmlSafe(k)}</div>
+                            <div class="source-hero-tag">${sc.sub}</div>
+                        </div>
+                        <div class="source-hero-meta">
+                            <span class="source-meta-chip">📚 ${stats.chapters} Ch</span>
+                            <span class="source-meta-chip">📝 ${stats.questions} Qs</span>
+                        </div>
+                    `;
+                    card.onclick = () => { path.push(k); renderFolder(); };
+                    grid.appendChild(card);
+                });
+                list.appendChild(grid);
+                return;
+            }
 
             if(isFile) {
                 document.getElementById('config-btn').style.display = (mode === 'admin') ? 'none' : 'block';
